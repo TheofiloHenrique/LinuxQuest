@@ -1,0 +1,25 @@
+# dependências e build
+node_modules/
+dist/
+coverage/
+
+# segredos e configs locais
+.env
+.env.*
+!.env.example
+*.local
+.agent/mcp_config.json
+.agents/
+design/
+docs/
+AGENTS.md
+
+
+# vercel
+.vercel/
+
+# sistema/editor
+.DS_Store
+Thumbs.db
+.idea/
+*.log
