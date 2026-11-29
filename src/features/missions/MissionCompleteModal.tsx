@@ -4,7 +4,7 @@ import { AwardIcon, ChevronRightIcon } from '@/components/Icons';
 import { CheckDraw } from '@/components/motion/CheckDraw';
 import { ProgressRing } from '@/components/motion/ProgressRing';
 import { stagger } from '@/components/motion/stagger';
-import { useCountUp } from '@/components/motion/useCountup'
+import { useCountUp } from '@/components/motion/useCountUp'
 import { ResponsiveSheet } from '@/components/ResponsiveSheet';
 import { getLevelInfo } from '@/features/progress/gamification';
 import { useProgress } from '@/features/progress/ProgressContext';
