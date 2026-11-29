@@ -13,6 +13,7 @@ coverage/
 design/
 docs/
 AGENTS.md
+.claude/
 
 
 # vercel

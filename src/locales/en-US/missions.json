@@ -1,0 +1,179 @@
+{
+  "trails": {
+    "navigation-and-files": {
+      "title": "Navigation and files",
+      "description": "Find where you are, explore folders, read files, and organize directories."
+    },
+    "permissions": {
+      "title": "Permissions",
+      "description": "Understand read, write, and execute bits with chmod."
+    },
+    "pipes-and-search": {
+      "title": "Pipes and search",
+      "description": "Chain commands and filter output with grep."
+    },
+    "processes": {
+      "title": "Processes",
+      "description": "Inspect running tasks and signals."
+    }
+  },
+  "badges": {
+    "first-steps": {
+      "title": "First steps",
+      "description": "Completed your first mission"
+    },
+    "navigator": {
+      "title": "Directory scout",
+      "description": "Mastered pwd, ls, and cd"
+    },
+    "file-smith": {
+      "title": "File smith",
+      "description": "Created, copied, moved, and removed files"
+    },
+    "trail-master": {
+      "title": "Trail master",
+      "description": "Completed Navigation and files"
+    }
+  },
+  "items": {
+    "where-am-i": {
+      "title": "Where am I?: pwd",
+      "story": "Before moving around the filesystem, check which directory your shell is currently in.",
+      "objectives": {
+        "run-pwd": "Print the current working directory with pwd"
+      },
+      "hints": {
+        "1": "The command stands for 'print working directory'.",
+        "2": "Type just the three-letter command and press Enter.",
+        "3": "Run: pwd"
+      },
+      "success": "pwd always shows your exact location in the directory tree."
+    },
+    "look-around": {
+      "title": "Look around: ls",
+      "story": "List the contents of your home directory and peek inside the Documents folder.",
+      "objectives": {
+        "list-home": "List the current directory with ls",
+        "list-documents": "List the contents of Documents"
+      },
+      "hints": {
+        "1": "ls lists directory contents. Run it once without arguments first.",
+        "2": "Then pass Documents as an argument to ls.",
+        "3": "Run: ls  and then  ls Documents"
+      },
+      "success": "You can inspect any folder without even entering it."
+    },
+    "step-inside": {
+      "title": "Step inside: cd",
+      "story": "Move into the Documents directory and confirm your new location.",
+      "objectives": {
+        "enter-documents": "Change directory to Documents",
+        "confirm-pwd": "Run pwd while inside Documents"
+      },
+      "hints": {
+        "1": "Use cd (change directory) followed by the folder name.",
+        "2": "After cd Documents, run pwd to verify.",
+        "3": "Run: cd Documents  then  pwd"
+      },
+      "success": "cd moves your shell between folders; pwd confirms where you landed."
+    },
+    "read-notes": {
+      "title": "Read files: cat",
+      "story": "Read the contents of notes.txt and Documents/welcome.txt directly in the terminal.",
+      "objectives": {
+        "read-notes-file": "Print notes.txt with cat",
+        "read-welcome-file": "Print Documents/welcome.txt with cat"
+      },
+      "hints": {
+        "1": "cat reads files and prints them to standard output.",
+        "2": "You can pass a relative path like Documents/welcome.txt.",
+        "3": "Run: cat notes.txt  and  cat Documents/welcome.txt"
+      },
+      "success": "cat is the quickest way to inspect short text files."
+    },
+    "create-workspace": {
+      "title": "Create folders: mkdir",
+      "story": "Organize your home folder by creating a projects directory and a linux subfolder inside it.",
+      "objectives": {
+        "create-projects": "Create the projects directory",
+        "create-projects-linux": "Create projects/linux inside it"
+      },
+      "hints": {
+        "1": "mkdir creates new directories.",
+        "2": "Create projects first, then create projects/linux.",
+        "3": "Run: mkdir projects  then  mkdir projects/linux"
+      },
+      "success": "You built a clean nested directory structure."
+    },
+    "empty-files": {
+      "title": "Empty files: touch",
+      "story": "Create two empty placeholder files inside the projects directory: todo.txt and log.txt.",
+      "objectives": {
+        "create-todo": "Create projects/todo.txt",
+        "create-log": "Create projects/log.txt"
+      },
+      "hints": {
+        "1": "touch creates empty files if they do not exist yet.",
+        "2": "You can pass paths like projects/todo.txt or cd into projects first.",
+        "3": "Run: touch projects/todo.txt projects/log.txt"
+      },
+      "success": "touch creates empty files or updates timestamps on existing ones."
+    },
+    "safe-copy": {
+      "title": "Copy files: cp",
+      "story": "Make a backup of notes.txt named notes-backup.txt, and copy notes.txt into Documents.",
+      "objectives": {
+        "copy-backup": "Copy notes.txt to notes-backup.txt",
+        "copy-into-documents": "Copy notes.txt into Documents/"
+      },
+      "hints": {
+        "1": "cp takes SOURCE followed by DESTINATION.",
+        "2": "If DESTINATION is an existing directory, cp puts the copy inside it.",
+        "3": "Run: cp notes.txt notes-backup.txt  and  cp notes.txt Documents"
+      },
+      "success": "The original file stays intact while copies live in their new places."
+    },
+    "rename-and-move": {
+      "title": "Rename & move: mv",
+      "story": "Rename draft.txt to final.txt and move it inside the Documents directory.",
+      "objectives": {
+        "remove-draft": "Ensure draft.txt is no longer in the home directory",
+        "move-final-to-documents": "Move/rename it to Documents/final.txt"
+      },
+      "hints": {
+        "1": "mv can rename and move a file in one or two steps.",
+        "2": "Passing Documents/final.txt as destination moves and renames at once.",
+        "3": "Run: mv draft.txt Documents/final.txt"
+      },
+      "success": "In Linux, renaming and moving use the exact same command: mv."
+    },
+    "clean-up": {
+      "title": "Clean up: rm",
+      "story": "Remove temporary files temp.txt and old.log, while keeping keep.txt safe.",
+      "objectives": {
+        "remove-temp-and-old": "Remove temp.txt and old.log",
+        "keep-important-file": "Keep keep.txt intact"
+      },
+      "hints": {
+        "1": "rm permanently deletes files (no trash bin in the terminal!).",
+        "2": "You can pass multiple filenames to rm separated by spaces.",
+        "3": "Run: rm temp.txt old.log"
+      },
+      "success": "Always double-check filenames before running rm."
+    },
+    "echo-and-manual": {
+      "title": "Manual & output: man + echo",
+      "story": "Consult the manual page for echo, then redirect \"Linux Quest\" into a new file hello.txt.",
+      "objectives": {
+        "check-man-echo": "Read the manual page with man echo",
+        "write-hello-file": "Write \"Linux Quest\" to hello.txt using echo and >"
+      },
+      "hints": {
+        "1": "First run man echo to inspect its curated manual page.",
+        "2": "Use > to redirect echo output into hello.txt.",
+        "3": "Run: man echo  then  echo \"Linux Quest\" > hello.txt"
+      },
+      "success": "You read official docs right from the terminal and redirected output to a file!"
+    }
+  }
+}

@@ -1,13 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import '@/i18n';
 import { App } from './App';
 
 describe('App', () => {
-  it('renders the application heading and sample command', () => {
+  it('renders the learning map route with navigation', async () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Linux Quest' })).toBeInTheDocument();
-    expect(screen.getByText('pwd')).toBeInTheDocument();
-    expect(screen.getByText('/home/quest')).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /mapa de aprendizado|learning map/i }),
+    ).toBeInTheDocument();
   });
 });

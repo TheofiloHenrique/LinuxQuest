@@ -1,0 +1,179 @@
+{
+  "trails": {
+    "navigation-and-files": {
+      "title": "Navegação e arquivos",
+      "description": "Descubra onde você está, explore pastas, leia arquivos e organize diretórios."
+    },
+    "permissions": {
+      "title": "Permissões",
+      "description": "Entenda bits de leitura, escrita e execução com chmod."
+    },
+    "pipes-and-search": {
+      "title": "Pipes e busca",
+      "description": "Encadeie comandos e filtre saídas com grep."
+    },
+    "processes": {
+      "title": "Processos",
+      "description": "Inspecione tarefas em execução e sinais."
+    }
+  },
+  "badges": {
+    "first-steps": {
+      "title": "Primeiros passos",
+      "description": "Concluiu sua primeira missão"
+    },
+    "navigator": {
+      "title": "Explorador de pastas",
+      "description": "Dominou pwd, ls e cd"
+    },
+    "file-smith": {
+      "title": "Artesão de arquivos",
+      "description": "Criou, copiou, moveu e removeu arquivos"
+    },
+    "trail-master": {
+      "title": "Mestre da trilha",
+      "description": "Concluiu Navegação e arquivos"
+    }
+  },
+  "items": {
+    "where-am-i": {
+      "title": "Onde estou?: pwd",
+      "story": "Antes de navegar pelo sistema de arquivos, confira em qual diretório o shell está agora.",
+      "objectives": {
+        "run-pwd": "Exibir o diretório atual com pwd"
+      },
+      "hints": {
+        "1": "O comando vem de 'print working directory' (imprimir diretório de trabalho).",
+        "2": "Digite apenas as três letras do comando e pressione Enter.",
+        "3": "Execute: pwd"
+      },
+      "success": "O pwd sempre mostra sua localização exata na árvore de diretórios."
+    },
+    "look-around": {
+      "title": "Olhar ao redor: ls",
+      "story": "Liste o conteúdo da sua pasta pessoal e veja o que há dentro da pasta Documents.",
+      "objectives": {
+        "list-home": "Listar o diretório atual com ls",
+        "list-documents": "Listar o conteúdo de Documents"
+      },
+      "hints": {
+        "1": "ls lista o conteúdo de diretórios. Rode primeiro sem argumentos.",
+        "2": "Depois passe Documents como argumento para o ls.",
+        "3": "Execute: ls  e depois  ls Documents"
+      },
+      "success": "Você consegue inspecionar qualquer pasta sem nem precisar entrar nela."
+    },
+    "step-inside": {
+      "title": "Entrar na pasta: cd",
+      "story": "Entre no diretório Documents e confirme sua nova localização.",
+      "objectives": {
+        "enter-documents": "Mudar de diretório para Documents",
+        "confirm-pwd": "Rodar pwd dentro de Documents"
+      },
+      "hints": {
+        "1": "Use cd (change directory) seguido do nome da pasta.",
+        "2": "Depois de cd Documents, rode pwd para confirmar.",
+        "3": "Execute: cd Documents  e depois  pwd"
+      },
+      "success": "cd move o shell entre pastas; pwd confirma onde você chegou."
+    },
+    "read-notes": {
+      "title": "Ler arquivos: cat",
+      "story": "Leia o conteúdo de notes.txt e Documents/welcome.txt direto no terminal.",
+      "objectives": {
+        "read-notes-file": "Exibir notes.txt com cat",
+        "read-welcome-file": "Exibir Documents/welcome.txt com cat"
+      },
+      "hints": {
+        "1": "cat lê arquivos e imprime o conteúdo na saída padrão.",
+        "2": "Você pode passar um caminho relativo como Documents/welcome.txt.",
+        "3": "Execute: cat notes.txt  e  cat Documents/welcome.txt"
+      },
+      "success": "cat é a forma mais rápida de inspecionar arquivos de texto curtos."
+    },
+    "create-workspace": {
+      "title": "Criar pastas: mkdir",
+      "story": "Organize sua pasta pessoal criando o diretório projects e a subpasta linux dentro dele.",
+      "objectives": {
+        "create-projects": "Criar o diretório projects",
+        "create-projects-linux": "Criar projects/linux dentro dele"
+      },
+      "hints": {
+        "1": "mkdir cria novos diretórios.",
+        "2": "Crie projects primeiro e depois projects/linux.",
+        "3": "Execute: mkdir projects  e depois  mkdir projects/linux"
+      },
+      "success": "Você montou uma estrutura limpa de pastas aninhadas."
+    },
+    "empty-files": {
+      "title": "Arquivos vazios: touch",
+      "story": "Crie dois arquivos vazios dentro da pasta projects: todo.txt e log.txt.",
+      "objectives": {
+        "create-todo": "Criar projects/todo.txt",
+        "create-log": "Criar projects/log.txt"
+      },
+      "hints": {
+        "1": "touch cria arquivos vazios se eles ainda não existirem.",
+        "2": "Você pode passar caminhos como projects/todo.txt ou entrar em projects antes.",
+        "3": "Execute: touch projects/todo.txt projects/log.txt"
+      },
+      "success": "touch cria arquivos vazios ou atualiza o horário de modificação."
+    },
+    "safe-copy": {
+      "title": "Copiar arquivos: cp",
+      "story": "Faça uma cópia de segurança de notes.txt chamada notes-backup.txt e copie notes.txt para Documents.",
+      "objectives": {
+        "copy-backup": "Copiar notes.txt para notes-backup.txt",
+        "copy-into-documents": "Copiar notes.txt para dentro de Documents/"
+      },
+      "hints": {
+        "1": "cp recebe ORIGEM seguida de DESTINO.",
+        "2": "Se DESTINO for uma pasta existente, o cp coloca a cópia dentro dela.",
+        "3": "Execute: cp notes.txt notes-backup.txt  e  cp notes.txt Documents"
+      },
+      "success": "O arquivo original continua intacto enquanto as cópias vão para os novos destinos."
+    },
+    "rename-and-move": {
+      "title": "Renomear e mover: mv",
+      "story": "Renomeie draft.txt para final.txt e mova-o para dentro do diretório Documents.",
+      "objectives": {
+        "remove-draft": "Garantir que draft.txt não esteja mais na pasta pessoal",
+        "move-final-to-documents": "Mover/renomear para Documents/final.txt"
+      },
+      "hints": {
+        "1": "mv pode renomear e mover um arquivo em um ou dois passos.",
+        "2": "Passar Documents/final.txt como destino move e renomeia de uma vez.",
+        "3": "Execute: mv draft.txt Documents/final.txt"
+      },
+      "success": "No Linux, renomear e mover usam exatamente o mesmo comando: mv."
+    },
+    "clean-up": {
+      "title": "Limpeza: rm",
+      "story": "Remova os arquivos temporários temp.txt e old.log, mantendo keep.txt intacto.",
+      "objectives": {
+        "remove-temp-and-old": "Remover temp.txt e old.log",
+        "keep-important-file": "Manter keep.txt intacto"
+      },
+      "hints": {
+        "1": "rm apaga arquivos permanentemente (não há lixeira no terminal!).",
+        "2": "Você pode passar vários nomes separados por espaço.",
+        "3": "Execute: rm temp.txt old.log"
+      },
+      "success": "Sempre confira os nomes dos arquivos antes de rodar rm."
+    },
+    "echo-and-manual": {
+      "title": "Manual e saída: man + echo",
+      "story": "Consulte a página do manual de echo e depois redirecione \"Linux Quest\" para o arquivo hello.txt.",
+      "objectives": {
+        "check-man-echo": "Ler a página do manual com man echo",
+        "write-hello-file": "Escrever \"Linux Quest\" em hello.txt usando echo e >"
+      },
+      "hints": {
+        "1": "Primeiro rode man echo para ver a página curada do manual.",
+        "2": "Use > para redirecionar a saída do echo para hello.txt.",
+        "3": "Execute: man echo  e depois  echo \"Linux Quest\" > hello.txt"
+      },
+      "success": "Você consultou a documentação no terminal e redirecionou a saída para um arquivo!"
+    }
+  }
+}
