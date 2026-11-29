@@ -108,7 +108,7 @@
 }
 
 .lq-enter {
-  animation: lq-fade-rise 260ms var(--ease-out) var(--lq-delay, 0ms) both;
+  animation: lq-fade-rise 260ms var(--ease-out) var(--lq-delay, 0ms) backwards;
 }
 
 /* Smooth crossfade reveal for state panels / hints / inline feedback */
@@ -302,5 +302,85 @@ html[data-reduce-effects='true'] {
   .lq-cursor {
     animation: none;
     opacity: 1;
+  }
+}
+
+/* ── Motion primitives (Phase 3 redesign) ── */
+
+/* Subtle brand glow for hero surfaces. Static gradient: no blur filter, no repaint cost. */
+.lq-glow {
+  background-image: radial-gradient(
+    520px circle at 100% 0%,
+    color-mix(in srgb, var(--color-primary) 12%, transparent),
+    transparent 65%
+  );
+}
+
+/* Pop-in for rewards: starts at 0.9 (never scale(0)), ease-out. */
+@keyframes lq-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lq-pop {
+  animation: lq-pop 280ms var(--ease-out) var(--lq-delay, 0ms) backwards;
+}
+
+/* Progress ring: stroke-dashoffset is paint-only on a tiny SVG, fine for rare moments. */
+.lq-ring-fill {
+  transition: stroke-dashoffset 700ms var(--ease-out) 150ms;
+}
+
+/* Path line: transform only (compositor-friendly). */
+.lq-line-fill {
+  transform-origin: top;
+  transition: transform 700ms var(--ease-out);
+}
+
+/* Check that draws itself. Works on toggle (transition) and on mount (@starting-style). */
+.lq-check-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 260ms var(--ease-out) 60ms,
+    opacity 60ms linear;
+}
+
+[data-done='true'] > .lq-check-path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+
+  @starting-style {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lq-pop {
+    animation: none;
+  }
+  .lq-ring-fill,
+  .lq-line-fill,
+  .lq-check-path {
+    transition: none;
+  }
+}
+
+html[data-reduce-effects='true'] {
+  .lq-pop {
+    animation: none;
+  }
+  .lq-ring-fill,
+  .lq-line-fill,
+  .lq-check-path {
+    transition: none;
   }
 }

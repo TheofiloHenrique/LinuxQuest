@@ -1,6 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { AwardIcon, CheckIcon, ChevronRightIcon } from '@/components/Icons';
+import { AwardIcon, ChevronRightIcon } from '@/components/Icons';
+import { CheckDraw } from '@/components/motion/CheckDraw';
+import { ProgressRing } from '@/components/motion/ProgressRing';
+import { stagger } from '@/components/motion/stagger';
+import { useCountUp } from '@/components/motion/useCountup'
 import { ResponsiveSheet } from '@/components/ResponsiveSheet';
 import { getLevelInfo } from '@/features/progress/gamification';
 import { useProgress } from '@/features/progress/ProgressContext';
@@ -28,11 +32,16 @@ export function MissionCompleteModal({
 }: MissionCompleteModalProps) {
   const { t } = useTranslation(['common', 'missions']);
   const { progress } = useProgress();
-  const levelInfo = getLevelInfo(progress.xp);
 
-  const radius = 22;
-  const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference * (1 - levelInfo.progressPercent / 100);
+  const levelInfo = getLevelInfo(progress.xp);
+  const prevInfo = getLevelInfo(progress.xp - xpGained);
+  // On level-up the previous % would be higher than the new one; restart from 0 instead.
+  const ringFrom = prevInfo.level === levelInfo.level ? prevInfo.progressPercent : 0;
+
+  const xpShown = useCountUp(xpGained, 700, open && !alreadyCompleted);
+
+  const primaryLink =
+    'lq-pressable inline-flex min-h-[48px] w-full items-center justify-center gap-sm rounded-md bg-primary px-md text-label-md font-semibold text-on-primary hover:bg-on-primary-container';
 
   return (
     <ResponsiveSheet
@@ -41,81 +50,62 @@ export function MissionCompleteModal({
         if (!next) onClose();
       }}
       title={t('common:mission.completeTitle')}
-      closeLabel={t('common:exportImport.close')}
+      closeLabel={t('exportImport.close')}
       hideHeader
     >
       <div className="flex flex-col gap-md">
-        <div className="flex items-center justify-between gap-sm rounded-md bg-primary-container p-md text-on-primary-container">
+        <div
+          style={stagger(0, 60)}
+          className="lq-enter flex items-center justify-between gap-sm rounded-md bg-primary-container p-md text-on-primary-container"
+        >
           <div className="flex min-w-0 items-center gap-sm">
-            <CheckIcon className="h-6 w-6 shrink-0" />
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary">
+              <CheckDraw done className="h-5 w-5" />
+            </span>
             <h2 className="text-headline-md font-semibold">{t('common:mission.completeTitle')}</h2>
           </div>
           <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-label-md font-semibold text-on-accent tabular-nums">
             {alreadyCompleted
               ? t('common:mission.alreadyCompletedXp')
-              : t('common:mission.xpEarned', { xp: xpGained })}
+              : t('common:mission.xpEarned', { xp: xpShown })}
           </span>
         </div>
 
-        <p className="text-body-md text-text">{t(`missions:items.${missionId}.success`)}</p>
+        <p style={stagger(1, 60)} className="lq-enter text-body-md text-text">
+          {t(`missions:items.${missionId}.success`)}
+        </p>
 
-        <div className="flex items-center gap-md rounded-md border border-border bg-background p-md">
-          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
-            <svg className="h-14 w-14 -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
-              <circle
-                cx="28"
-                cy="28"
-                r={radius}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="5"
-                className="text-border"
-              />
-              <circle
-                cx="28"
-                cy="28"
-                r={radius}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="5"
-                strokeLinecap="round"
-                strokeDasharray={circumference}
-                strokeDashoffset={dashOffset}
-                className="text-accent transition-[stroke-dashoffset] duration-300"
-              />
-            </svg>
-            <span className="absolute text-label-md font-semibold text-text tabular-nums">
-              {t('common:progress.levelShort', { level: levelInfo.level })}
-            </span>
-          </div>
-
+        <div
+          style={stagger(2, 60)}
+          className="lq-enter flex items-center gap-md rounded-md bg-surface-raised/50 p-md"
+        >
+          <ProgressRing
+            value={levelInfo.progressPercent}
+            from={ringFrom}
+            size={56}
+            stroke={5}
+            label={t('common:progress.levelShort', { level: levelInfo.level })}
+          />
           <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-sm text-label-md">
-              <span className="text-text">
-                {t('common:learn.levelLabel', { level: levelInfo.level })}
-              </span>
-              <span className="text-text-muted tabular-nums">
-                {levelInfo.currentLevelXp} / {levelInfo.nextLevelXp} XP
-              </span>
+            <div className="text-label-md text-text">
+              {t('common:learn.levelLabel', { level: levelInfo.level })}
             </div>
-            <div className="mt-sm h-2 w-full overflow-hidden rounded-full bg-surface-raised">
-              <div
-                className="h-full rounded-full bg-accent transition-[width] duration-300"
-                style={{ width: `${levelInfo.progressPercent}%` }}
-              />
+            <div className="text-label-md text-text-muted tabular-nums">
+              {levelInfo.currentLevelXp} / {levelInfo.nextLevelXp} XP
             </div>
           </div>
         </div>
 
         {newBadges.length > 0 && (
           <div className="flex flex-col gap-sm">
-            <span className="text-label-md font-semibold text-accent">
+            <span style={stagger(3, 60)} className="lq-enter text-label-md font-semibold text-accent">
               {t('common:mission.newBadge')}
             </span>
-            {newBadges.map((badgeId) => (
+            {newBadges.map((badgeId, i) => (
               <div
                 key={badgeId}
-                className="flex items-center gap-sm rounded-md border border-border bg-background p-sm"
+                style={stagger(i, 260)}
+                className="lq-pop flex items-center gap-sm rounded-md border border-accent/40 bg-background p-sm"
               >
                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-raised text-accent">
                   <AwardIcon className="h-5 w-5" />
@@ -133,7 +123,7 @@ export function MissionCompleteModal({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-sm">
+        <div style={stagger(4, 60)} className="lq-enter flex flex-wrap items-center gap-sm">
           <span className="text-label-md text-text-muted">
             {t('common:mission.whatYouLearned')}:
           </span>
@@ -147,22 +137,14 @@ export function MissionCompleteModal({
           ))}
         </div>
 
-        <div className="mt-xs flex flex-col gap-sm">
+        <div style={stagger(5, 60)} className="lq-enter mt-xs flex flex-col gap-sm">
           {nextMissionUrl ? (
-            <Link
-              to={nextMissionUrl}
-              onClick={onClose}
-              className="lq-pressable inline-flex min-h-[48px] w-full items-center justify-center gap-sm rounded-md bg-primary px-md text-label-md font-semibold text-on-primary hover:bg-on-primary-container"
-            >
+            <Link to={nextMissionUrl} onClick={onClose} className={primaryLink}>
               <span>{t('common:mission.nextMission')}</span>
               <ChevronRightIcon className="h-4 w-4" />
             </Link>
           ) : (
-            <Link
-              to="/learn"
-              onClick={onClose}
-              className="lq-pressable inline-flex min-h-[48px] w-full items-center justify-center gap-sm rounded-md bg-primary px-md text-label-md font-semibold text-on-primary hover:bg-on-primary-container"
-            >
+            <Link to="/learn" onClick={onClose} className={primaryLink}>
               <span>{t('common:mission.trailCompleted')}</span>
             </Link>
           )}

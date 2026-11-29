@@ -7,6 +7,8 @@ import { AwardIcon, CalendarIcon, LockIcon, UploadIcon, DownloadIcon } from '@/c
 import { ExportImportDialog } from './ExportImportDialog';
 import { BADGE_IDS, getLevelInfo } from './gamification';
 import { useProgress } from './ProgressContext';
+import { ProgressRing } from '@/components/motion/ProgressRing';
+import { stagger } from '@/components/motion/stagger';
 
 export default function ProgressPage() {
   const { t } = useTranslation(['common', 'missions']);
@@ -16,11 +18,6 @@ export default function ProgressPage() {
 
   const levelInfo = getLevelInfo(progress.xp);
   const completedCount = Object.keys(progress.completedMissions).length;
-
-  /* Larger ring for desktop (80px) */
-  const radius = 32;
-  const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference * (1 - levelInfo.progressPercent / 100);
 
   return (
     <AppShell>
@@ -34,34 +31,13 @@ export default function ProgressPage() {
         >
           <div className="flex items-center gap-lg">
             {/* Level ring — larger on all sizes */}
-            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center">
-              <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
-                <circle
-                  cx="40"
-                  cy="40"
-                  r={radius}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  className="text-border"
-                />
-                <circle
-                  cx="40"
-                  cy="40"
-                  r={radius}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                  strokeDasharray={circumference}
-                  strokeDashoffset={dashOffset}
-                  className="text-accent transition-[stroke-dashoffset] duration-700 ease-out"
-                />
-              </svg>
-              <span className="absolute text-label-md font-semibold text-text tabular-nums">
-                {t('common:progress.levelShort', { level: levelInfo.level })}
-              </span>
-            </div>
+            <ProgressRing
+              value={levelInfo.progressPercent}
+              from={0}
+              size={80}
+              stroke={6}
+              label={t('common:progress.levelShort', { level: levelInfo.level })}
+            />
 
             <div className="flex flex-col gap-xs">
               <div className="flex flex-wrap items-center gap-md">
@@ -140,14 +116,15 @@ export default function ProgressPage() {
 
             {/* Horizontal badge cards (icon-left) */}
             <div className="grid grid-cols-1 gap-md sm:grid-cols-2">
-              {BADGE_IDS.map((badgeId) => {
+              {BADGE_IDS.map((badgeId, i) => {
                 const earned = progress.badges.includes(badgeId);
                 return (
                   <article
                     key={badgeId}
                     aria-disabled={!earned}
-                    className={`lq-card-interactive flex items-start gap-md rounded-lg border border-border bg-surface p-md ${
-                      earned ? '' : 'opacity-65'
+                    style={stagger(i, 120, 40)}
+                    className={`flex items-start gap-md rounded-lg border bg-surface p-md ${
+                      earned ? 'lq-pop border-accent/40' : 'border-border opacity-65'
                     }`}
                   >
                     <span

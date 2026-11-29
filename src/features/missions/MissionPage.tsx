@@ -3,11 +3,11 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 import {
   ArrowLeftIcon,
-  CheckIcon,
   ExternalLinkIcon,
   HelpIcon,
   InfoIcon,
 } from '@/components/Icons';
+import { CheckDraw } from '@/components/motion/CheckDraw';
 import { ResponsiveSheet } from '@/components/ResponsiveSheet';
 import { SideDrawer } from '@/components/SideDrawer';
 import { getMissionByIds, getTrailById } from '@/content/missions/navigation-and-files';
@@ -215,124 +215,111 @@ function MissionWorkspace({
         </p>
       </div>
 
-      {/* Objectives with progress bar */}
-      <div className="flex flex-col gap-sm">
-        <div className="flex items-center justify-between gap-sm">
-          <h2 className="text-label-md font-semibold text-text-muted">
-            {t('common:mission.objectivesTitle')}
-          </h2>
-          <span className="text-label-md text-info tabular-nums">
-            {t('common:mission.objectivesProgress', {
-              done: evaluation.completedIds.length,
-              total: mission.objectives.length,
-            })}
-          </span>
-        </div>
+      {/* Objectives */}
+  <div className="flex flex-col gap-sm">
+    <div className="flex items-center justify-between gap-sm">
+      <h2 className="text-label-md font-semibold text-text-muted">
+        {t('common:mission.objectivesTitle')}
+      </h2>
+      <span className="text-label-md text-info tabular-nums">
+        {t('common:mission.objectivesProgress', { done: doneObjectives, total: totalObjectives })}
+      </span>
+    </div>
 
-        {/* Thin progress bar */}
-        <div
-          className="h-2 w-full overflow-hidden rounded-full border border-border bg-surface-raised"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={mission.objectives.length}
-          aria-valuenow={evaluation.completedIds.length}
-        >
-          <div
-            className="h-full rounded-full bg-primary transition-[width] duration-300 ease-out"
-            style={{
-              width: `${mission.objectives.length > 0 ? Math.round((evaluation.completedIds.length / mission.objectives.length) * 100) : 0}%`,
-            }}
-          />
-        </div>
-
-        <ul className="flex flex-col gap-sm pt-xs">
-          {mission.objectives.map((obj) => {
-            const done = evaluation.completedIds.includes(obj.id);
-            return (
-              <li
-                key={obj.id}
-                className={`flex items-center gap-sm rounded-md border p-sm ${
-                  done
-                    ? 'border-primary-container bg-primary-container/30'
-                    : 'border-border bg-background'
-                }`}
-              >
-                <CheckIcon
-                  className={`h-5 w-5 shrink-0 ${done ? 'text-primary' : 'text-border'}`}
-                />
-                <span className="text-body-md text-text">
-                  {t(`missions:items.${mission.id}.objectives.${obj.id}`)}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {/* Progressive Hints */}
-      <div className="flex flex-col gap-sm">
-        <h2 className="text-label-md font-semibold text-text-muted">
-          {t('common:mission.hintsTitle')}
-        </h2>
-        <div className="grid grid-cols-3 gap-sm">
-          {[1, 2, 3].map((lvl) => (
-            <button
-              key={lvl}
-              type="button"
-              onClick={() => setHintLevel((prev) => Math.max(prev, lvl))}
-              className={`lq-pressable min-h-[44px] rounded-md border px-sm text-label-md font-semibold transition-colors ${
-                hintLevel >= lvl
-                  ? 'border-info bg-surface-raised text-info'
-                  : 'border-border bg-surface-raised text-text hover:bg-background'
+    <ul className="flex flex-col gap-xs">
+      {mission.objectives.map((obj) => {
+        const done = evaluation.completedIds.includes(obj.id);
+        return (
+          <li
+            key={obj.id}
+            className={`flex items-center gap-sm rounded-md px-sm py-sm transition-colors duration-200 ${
+              done ? 'bg-primary-container/30' : 'bg-surface-raised/50'
+            }`}
+          >
+            <span
+              className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
+                done ? 'border-primary bg-primary text-on-primary' : 'border-border'
               }`}
             >
-              {t(`common:mission.hint${lvl}`)}
-            </button>
-          ))}
+              <CheckDraw done={done} className="h-3.5 w-3.5" />
+            </span>
+            <span
+              className={`text-body-md transition-colors duration-200 ${
+                done ? 'text-text-muted' : 'text-text'
+              }`}
+            >
+              {t(`missions:items.${mission.id}.objectives.${obj.id}`)}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+
+        {/* Progressive Hints */}
+        <div className="flex flex-col gap-sm">
+          <h2 className="text-label-md font-semibold text-text-muted">
+            {t('common:mission.hintsTitle')}
+          </h2>
+          <div className="grid grid-cols-3 gap-sm">
+            {[1, 2, 3].map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                onClick={() => setHintLevel((prev) => Math.max(prev, lvl))}
+                className={`lq-pressable min-h-[44px] rounded-md border px-sm text-label-md font-semibold transition-colors ${
+                  hintLevel >= lvl
+                    ? 'border-info bg-surface-raised text-info'
+                    : 'border-border bg-surface-raised text-text hover:bg-background'
+                }`}
+              >
+                {t(`common:mission.hint${lvl}`)}
+              </button>
+            ))}
+          </div>
+
+          {hintLevel > 0 && (
+            <div className="flex flex-col gap-xs">
+              {[1, 2, 3]
+                .filter((lvl) => lvl <= hintLevel)
+                .map((lvl) => (
+                  <div
+                    key={lvl}
+                    className="lq-reveal flex items-start gap-sm rounded-md border border-info/50 bg-background p-sm"
+                    role="status"
+                  >
+                    <HelpIcon className="mt-0.5 h-4 w-4 shrink-0 text-info" />
+                    <p className="text-pretty text-body-md text-text">
+                      {t(`missions:items.${mission.id}.hints.${lvl}`)}
+                    </p>
+                  </div>
+                ))}
+            </div>
+          )}
         </div>
 
-        {hintLevel > 0 && (
-          <div className="flex flex-col gap-xs">
-            {[1, 2, 3]
-              .filter((lvl) => lvl <= hintLevel)
-              .map((lvl) => (
-                <div
-                  key={lvl}
-                  className="lq-reveal flex items-start gap-sm rounded-md border border-info/50 bg-background p-sm"
-                  role="status"
-                >
-                  <HelpIcon className="mt-0.5 h-4 w-4 shrink-0 text-info" />
-                  <p className="text-pretty text-body-md text-text">
-                    {t(`missions:items.${mission.id}.hints.${lvl}`)}
-                  </p>
-                </div>
-              ))}
-          </div>
-        )}
+        {/* Official Docs */}
+        <div className="mt-auto flex flex-col gap-xs border-t border-border pt-md">
+          <span className="text-label-md font-semibold text-text-muted">
+            {t('common:mission.officialDocs')}
+          </span>
+          {mission.sources.map((src) => (
+            <a
+              key={src.url}
+              href={src.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-xs text-body-md text-info underline-offset-4 hover:underline"
+            >
+              <span>
+                {src.title} — {src.section}
+              </span>
+              <ExternalLinkIcon className="h-4 w-4 shrink-0" />
+            </a>
+          ))}
+        </div>
       </div>
-
-      {/* Official Docs */}
-      <div className="mt-auto flex flex-col gap-xs border-t border-border pt-md">
-        <span className="text-label-md font-semibold text-text-muted">
-          {t('common:mission.officialDocs')}
-        </span>
-        {mission.sources.map((src) => (
-          <a
-            key={src.url}
-            href={src.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-xs text-body-md text-info underline-offset-4 hover:underline"
-          >
-            <span>
-              {src.title} — {src.section}
-            </span>
-            <ExternalLinkIcon className="h-4 w-4 shrink-0" />
-          </a>
-        ))}
-      </div>
-    </div>
-  );
+    );
 
   return (
     <div className="flex min-h-dvh flex-col bg-background text-text">
@@ -427,7 +414,7 @@ function MissionWorkspace({
       <main className="mx-auto flex w-full max-w-[var(--container-content)] flex-1 flex-col gap-md p-md lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-stretch lg:px-lg lg:py-lg">
         {/* Desktop Left Panel */}
         <aside
-          className="lq-enter hidden rounded-lg border border-border bg-surface p-lg lg:flex lg:flex-col lg:gap-lg"
+          className="lq-enter hidden lg:flex lg:flex-col lg:gap-lg lg:pr-md"
           style={{ '--lq-delay': '0ms' } as React.CSSProperties}
         >
           {missionDetailsContent}
@@ -435,7 +422,7 @@ function MissionWorkspace({
 
         {/* Terminal Column */}
         <section
-          className="lq-enter flex flex-1 flex-col gap-sm"
+          className="lq-enter flex flex-1 flex-col gap-sm lg:sticky lg:top-[88px] lg:h-[calc(100dvh-7rem)] lg:flex-none"
           style={{ '--lq-delay': '55ms' } as React.CSSProperties}
         >
           {/* Why-error banner */}
